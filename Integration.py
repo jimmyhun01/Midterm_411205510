@@ -63,5 +63,16 @@ def overview_student():
 # new botton Overview
 botton_overview = tk.Button(root, text='Overview', command=overview_student)
 botton_overview.pack(pady=25)
+# delete student record
+def delete_student():
+    student_id = entry_id.get()  # 從輸入框取得學號
+    cursor.execute('DELETE FROM DB_student WHERE db_student_id = ?', (student_id,))
+    conn.commit()
+    print(f'Student ID {student_id} deleted (if existed).')
+    print('-' * 30)
+
+button_delete = tk.Button(root, text='Delete', command=delete_student)
+button_delete.pack(pady=10)
+
 
 root.mainloop() #must be put to the end of programming code
